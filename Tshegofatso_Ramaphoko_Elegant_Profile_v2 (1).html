@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tshegofatso K. Ramaphoko — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0E0D;
+    --ink-soft:#605D57;
+    --ink-faint:#9B978E;
+    --bg:#F6F4EF;
+    --panel:#050505;
+    --rule:#DCD8CF;
+    --rule-hair:#E7E4DC;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'EB Garamond', Georgia, serif;
+    font-size:17.5px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:92vh;
+    min-height:520px;
+    background:var(--panel);
+    overflow:hidden;
+  }
+  .hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 22%;
+    filter:grayscale(100%) contrast(1.12) brightness(0.98);
+    display:block;
+    opacity:0;
+    animation:fadeIn 1.4s ease forwards;
+  }
+  @keyframes fadeIn{ to{opacity:1;} }
+
+  .hero-veil{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(to top, rgba(3,3,3,0.86) 0%, rgba(3,3,3,0.28) 42%, rgba(3,3,3,0.04) 62%),
+      linear-gradient(to bottom, rgba(3,3,3,0.35) 0%, rgba(3,3,3,0) 20%);
+  }
+
+  .hero-content{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding:0 8vw 58px;
+    text-align:center;
+    color:#F6F4EF;
+  }
+  .hero-eyebrow{
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    font-size:11px;
+    letter-spacing:0.34em;
+    text-transform:uppercase;
+    color:#CFCCC3;
+    margin:0 0 22px;
+    opacity:0;
+    animation:rise .9s ease forwards .3s;
+  }
+  .hero-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    letter-spacing:0.045em;
+    text-transform:uppercase;
+    line-height:1.05;
+    margin:0 0 18px;
+    opacity:0;
+    animation:rise 1s ease forwards .45s;
+  }
+  .hero-rule{
+    width:64px;
+    height:1px;
+    background:#B9B6AC;
+    margin:0 auto 18px;
+    opacity:0;
+    animation:rise .9s ease forwards .6s;
+  }
+  .hero-role{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.25rem;
+    letter-spacing:0.03em;
+    color:#E4E1D9;
+    margin:0;
+    opacity:0;
+    animation:rise .9s ease forwards .72s;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- CONTACT BAR ---------- */
+  .contact-bar{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:0;
+    font-family:'Inter', sans-serif;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:22px 20px;
+    border-bottom:1px solid var(--rule);
+  }
+  .contact-bar span{
+    padding:0 18px;
+    border-right:1px solid var(--rule);
+  }
+  .contact-bar span:last-child{border-right:none;}
+  @media (max-width:560px){
+    .contact-bar span{padding:4px 12px; border-right:none;}
+  }
+  .contact-bar a{color:inherit; text-decoration:none;}
+  .contact-bar a:hover{color:var(--ink);}
+
+  /* ---------- CONTENT ---------- */
+  .content{
+    max-width:700px;
+    margin:0 auto;
+    padding:80px 32px 110px;
+  }
+  @media (max-width:560px){
+    .content{padding:60px 22px 80px;}
+  }
+
+  section{margin-bottom:78px;}
+  section:last-of-type{margin-bottom:0;}
+
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    justify-content:center;
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:38px;
+  }
+  .section-label .numeral{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:16px;
+    letter-spacing:0;
+    color:var(--ink-faint);
+  }
+  .section-label .line{
+    width:36px;
+    height:1px;
+    background:var(--rule);
+  }
+
+  h3.dropcap-lead{
+    font-family:'EB Garamond', serif;
+    font-size:1.22rem;
+    line-height:1.85;
+    font-weight:400;
+    color:var(--ink);
+    margin:0;
+    text-align:left;
+  }
+  h3.dropcap-lead::first-letter{
+    font-family:'Cormorant Garamond', serif;
+    font-size:3.6em;
+    float:left;
+    line-height:0.76;
+    padding:0.05em 0.1em 0 0;
+    font-weight:500;
+  }
+
+  /* ---------- CLIENT WALL (typographic wordmarks) ---------- */
+  .client-wall{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    border-top:1px solid var(--rule);
+    border-left:1px solid var(--rule);
+  }
+  @media (max-width:560px){
+    .client-wall{grid-template-columns:repeat(2, 1fr);}
+  }
+  .wordmark-cell{
+    border-right:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:30px 14px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:118px;
+    transition:background .3s ease;
+  }
+  .wordmark-cell:hover{background:rgba(14,14,13,0.03);}
+  .wordmark{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:1.28rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    line-height:1.15;
+  }
+  .wordmark-sector{
+    font-family:'Inter', sans-serif;
+    font-size:9.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  .client-detail-list{
+    list-style:none;
+    margin:44px 0 0;
+    padding:0;
+  }
+  .client-detail{
+    padding:20px 0;
+    border-bottom:1px solid var(--rule-hair);
+  }
+  .client-detail:first-child{padding-top:0;}
+  .client-detail:last-child{border-bottom:none; padding-bottom:0;}
+  .client-detail-head{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    margin:0 0 8px;
+  }
+  .client-detail ul{
+    margin:0;
+    padding-left:18px;
+    font-size:0.95rem;
+    color:var(--ink-soft);
+  }
+  .client-detail li{margin-bottom:5px;}
+  .client-detail li:last-child{margin-bottom:0;}
+
+  /* ---------- COMPETENCIES ---------- */
+  .flow-columns{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 48px;
+  }
+  @media (max-width:560px){ .flow-columns{grid-template-columns:1fr; gap:32px;} }
+  .flow-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+    text-align:center;
+  }
+  .flow-list{list-style:none; margin:0; padding:0;}
+  .flow-list li{
+    font-size:0.98rem;
+    padding:9px 0;
+    border-bottom:1px dotted var(--rule);
+    color:var(--ink);
+    text-align:center;
+  }
+  .flow-list li:last-child{border-bottom:none;}
+
+  /* ---------- HISTORY ---------- */
+  .history-entry{
+    padding:30px 0;
+    border-bottom:1px solid var(--rule-hair);
+    text-align:center;
+  }
+  .history-entry:first-child{padding-top:0;}
+  .history-entry:last-child{border-bottom:none; padding-bottom:0;}
+  .history-dates{
+    font-family:'Inter', sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+  }
+  .history-role{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0 0 3px;
+  }
+  .history-org{
+    font-style:italic;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+    font-size:1rem;
+  }
+  .history-entry ul{
+    margin:0 auto;
+    padding-left:18px;
+    font-size:0.97rem;
+    color:var(--ink);
+    max-width:480px;
+    text-align:left;
+  }
+  .history-entry li{margin-bottom:6px;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-entry{
+    text-align:center;
+    margin-bottom:24px;
+  }
+  .edu-entry:last-child{margin-bottom:0;}
+  .edu-inst{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.24rem;
+    margin:0 0 3px;
+  }
+  .edu-detail{
+    font-size:0.98rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .edu-year{
+    font-family:'Inter', sans-serif;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.05em;
+  }
+
+  .laurel-row{
+    margin-top:36px;
+    padding-top:28px;
+    border-top:1px solid var(--rule);
+    text-align:center;
+  }
+  .laurel-item{
+    font-size:0.96rem;
+    padding:9px 0;
+    color:var(--ink-soft);
+  }
+  .laurel-item strong{
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  /* ---------- REFERENCES ---------- */
+  .contact-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px 40px;
+  }
+  @media (max-width:560px){ .contact-list{grid-template-columns:1fr;} }
+  .contact-entry{
+    text-align:center;
+    padding-top:18px;
+    border-top:1px solid var(--rule-hair);
+  }
+  .contact-nm{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:1.12rem;
+    margin:0 0 3px;
+  }
+  .contact-rl{
+    font-style:italic;
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    margin:0 0 9px;
+  }
+  .contact-in{
+    font-family:'Inter', sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.02em;
+    color:var(--ink);
+    line-height:1.85;
+  }
+
+  .colophon{
+    text-align:center;
+    margin-top:90px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--ink-faint);
+    font-size:0.98rem;
+    letter-spacing:0.06em;
+  }
+  .colophon .mono{
+    display:block;
+    font-family:'Inter', sans-serif;
+    font-style:normal;
+    font-size:9.5px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-top:10px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+    .hero img{opacity:1;}
+  }
+
+  a{color:inherit;}
+  a:focus-visible{outline:1px solid var(--ink); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="portrait.jpeg" alt="Portrait of Tshegofatso K. Ramaphoko">
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Portfolio — Est. 2023</p>
+      <h1 class="hero-name">Tshegofatso K. Ramaphoko</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-role">Public Relations &amp; Communications</p>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <span>Pretoria, Gauteng</span>
+    <span><a href="tel:0716296859">071 629 6859</a></span>
+    <span><a href="mailto:tshegokramaphoko@gmail.com">tshegokramaphoko@gmail.com</a></span>
+    <span>LinkedIn — Tshegofatso Ramaphoko</span>
+  </div>
+
+  <div class="content">
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">i.</span> Profile <span class="line"></span></div>
+      <h3 class="dropcap-lead">Tshegofatso Kingsay Ramaphoko is a Public Relations and Communications Professional holding a Cum&nbsp;Laude Diploma in Journalism from The IIE Rosebank College and an Advanced Diploma in Integrated Communication from Tshwane University of Technology. Her expertise spans public relations, marketing communications, social media management and content creation, supported by demonstrated skill in media relations, issue monitoring, stakeholder engagement, business development and account management. Through her agency experience at Meropa Communications, she has supported client accounts across Food and Beverage, Healthcare and Public Health, Financial Services, Non-Profit and Social Development, and Science and Technology. Adaptable, teachable, strategic and results driven, she crafts communication solutions that deliver impact and elevate brand visibility.</h3>
+    </section>
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">ii.</span> Client Portfolio <span class="line"></span></div>
+
+      <div class="client-wall">
+        <div class="wordmark-cell"><span class="wordmark">Danone</span><span class="wordmark-sector">Food &amp; Beverage</span></div>
+        <div class="wordmark-cell"><span class="wordmark">SANBS</span><span class="wordmark-sector">Healthcare</span></div>
+        <div class="wordmark-cell"><span class="wordmark">PPS</span><span class="wordmark-sector">Financial Services</span></div>
+        <div class="wordmark-cell"><span class="wordmark">Girls &amp; Boys Town</span><span class="wordmark-sector">Non-Profit</span></div>
+        <div class="wordmark-cell"><span class="wordmark">TIA</span><span class="wordmark-sector">Science &amp; Technology</span></div>
+        <div class="wordmark-cell"><span class="wordmark">NEF</span><span class="wordmark-sector">Economic Development</span></div>
+      </div>
+
+      <ul class="client-detail-list">
+        <li class="client-detail">
+          <p class="client-detail-head">Danone</p>
+          <ul>
+            <li>Sourced and researched news and online content affecting the brand across media platforms</li>
+            <li>Identified and flagged reputational risks and emerging opportunities</li>
+            <li>Compiled monthly issue-monitoring reports for the client</li>
+          </ul>
+        </li>
+        <li class="client-detail">
+          <p class="client-detail-head">South African National Blood Service</p>
+          <ul>
+            <li>Wrote articles and drafted media pitches to secure coverage</li>
+            <li>Compiled contact reports and monthly progress reports</li>
+            <li>Contributed to Red Saturday and World Blood Donor Month campaigns</li>
+            <li>Sourced quotations from media to support paid coverage</li>
+          </ul>
+        </li>
+        <li class="client-detail">
+          <p class="client-detail-head">PPS — Professional Provident Society</p>
+          <ul>
+            <li>Supported delivery of a client media training session</li>
+          </ul>
+        </li>
+        <li class="client-detail">
+          <p class="client-detail-head">Girls and Boys Town</p>
+          <ul>
+            <li>Managed the client relationship as day-to-day point of contact</li>
+            <li>Compiled monthly and client meeting reports</li>
+            <li>Wrote articles and pitches to build media visibility</li>
+            <li>Supported the Hug Campaign</li>
+          </ul>
+        </li>
+        <li class="client-detail">
+          <p class="client-detail-head">Technology Innovation Agency</p>
+          <ul>
+            <li>Attended client events and compiled meeting reports with the account team</li>
+          </ul>
+        </li>
+        <li class="client-detail">
+          <p class="client-detail-head">National Empowerment Fund</p>
+          <ul>
+            <li>Crafted social copy aligned with the Transformation Fund</li>
+            <li>Managed weekly LinkedIn content plans and scheduling</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">iii.</span> Competencies <span class="line"></span></div>
+      <div class="flow-columns">
+        <div>
+          <p class="flow-label">Professional Skills</p>
+          <ul class="flow-list">
+            <li>Client relationship &amp; account management</li>
+            <li>Issue monitoring and media analysis</li>
+            <li>Brand narrative development</li>
+            <li>Media and stakeholder engagement</li>
+            <li>Integrated communications</li>
+            <li>Digital and social media strategy</li>
+            <li>Media and audience data analysis</li>
+            <li>Voice-over and audio narration</li>
+          </ul>
+        </div>
+        <div>
+          <p class="flow-label">Core Strengths</p>
+          <ul class="flow-list">
+            <li>Emotional intelligence in client engagement</li>
+            <li>Strategic, solution-oriented thinking</li>
+            <li>Written, verbal &amp; presentation skills</li>
+            <li>Resilience in fast-paced environments</li>
+            <li>Reputation management awareness</li>
+            <li>Proactive, results-driven mindset</li>
+            <li>Professionalism and accountability</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">iv.</span> Professional History <span class="line"></span></div>
+
+      <div class="history-entry">
+        <p class="history-dates">Present</p>
+        <p class="history-role">Public Relations Professional</p>
+        <p class="history-org">Meropa Communications</p>
+        <ul>
+          <li>Build brand visibility through public relations and media engagement</li>
+          <li>Create and manage engaging social content, including voice-overs</li>
+          <li>Support campaigns and marketing communications across client accounts</li>
+          <li>Drive and maintain strong client relationships</li>
+          <li>Manage integrated projects across multiple sectors</li>
+        </ul>
+      </div>
+
+      <div class="history-entry">
+        <p class="history-dates">Sep 2024 – Jan 2025</p>
+        <p class="history-role">Social Media Manager</p>
+        <p class="history-org">PT Signage (Pty) Ltd</p>
+        <ul>
+          <li>Managed social media platforms and brand management</li>
+          <li>Coordinated tender filing and submissions</li>
+          <li>Provided administrative, secretariat and executive support</li>
+        </ul>
+      </div>
+
+      <div class="history-entry">
+        <p class="history-dates">Jan 2024 – Jul 2024</p>
+        <p class="history-role">Tender Administrator</p>
+        <p class="history-org">Manenzhe Guards (Pty) Ltd</p>
+        <ul>
+          <li>Supported security sales and client acquisition</li>
+          <li>Prepared bid reports and managed tender submissions</li>
+          <li>Provided administrative support for office operations</li>
+        </ul>
+      </div>
+
+      <div class="history-entry">
+        <p class="history-dates">Jan 2023 – Dec 2023</p>
+        <p class="history-role">Brand Ambassador</p>
+        <p class="history-org">The IIE Rosebank College</p>
+        <ul>
+          <li>Drove customer engagement and loyalty through relationship management</li>
+          <li>Managed social media content and promotional campaigns</li>
+          <li>Provided performance insights through sales reporting</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">v.</span> Education <span class="line"></span></div>
+      <div class="edu-entry">
+        <p class="edu-inst">Tshwane University of Technology</p>
+        <p class="edu-detail">Advanced Diploma in Integrated Communication</p>
+      </div>
+      <div class="edu-entry">
+        <p class="edu-inst">The IIE Rosebank College</p>
+        <p class="edu-detail">Diploma in Journalism, <em>Cum Laude</em> <span class="edu-year">· 2021–2023</span></p>
+      </div>
+      <div class="edu-entry">
+        <p class="edu-inst">Mamelodi Secondary School</p>
+        <p class="edu-detail">National Senior Certificate <span class="edu-year">· 2011–2015</span></p>
+      </div>
+
+      <div class="laurel-row">
+        <p class="laurel-item"><strong>Meropa Communications</strong> — Best Newcomer of the Year, 2025</p>
+        <p class="laurel-item"><strong>Tshwane University of Technology</strong> — Top Achiever in Journalism, 2023</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-label"><span class="line"></span><span class="numeral">vi.</span> References <span class="line"></span></div>
+      <div class="contact-list">
+        <div class="contact-entry">
+          <p class="contact-nm">Mokwena Prince</p>
+          <p class="contact-rl">Career Coach, The IIE Rosebank College</p>
+          <p class="contact-in">069 271 1514<br>thembaclive@gmail.com</p>
+        </div>
+        <div class="contact-entry">
+          <p class="contact-nm">Ivan Mkhomazi</p>
+          <p class="contact-rl">Mentor, TUT / Unisa</p>
+          <p class="contact-in">073 528 3063<br>imkhomazi@tut.ac.za</p>
+        </div>
+        <div class="contact-entry">
+          <p class="contact-nm">Admire Maluleke</p>
+          <p class="contact-rl">PR &amp; Marketing Officer, 1Africa Consulting</p>
+          <p class="contact-in">079 403 4562<br>admiremaluleke7@gmail.com</p>
+        </div>
+        <div class="contact-entry">
+          <p class="contact-nm">Siphokazi Sigenu</p>
+          <p class="contact-rl">Director, Meropa Communications</p>
+          <p class="contact-in">072 233 1341<br>siphokazis@meropa.co.za</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="colophon">Tshegofatso K. Ramaphoko<span class="mono">Pretoria · South Africa · 2026</span></p>
+
+  </div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.08});
+  items.forEach(i => io.observe(i));
+</script>
+
+</body>
+</html>
